@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Design Tokens — Clean light theme
+   ========================================================================== */
+
+:root {
+  /* ── Background Layers ── */
+  --bg-base: #ffffff;
+  --bg-elevated: #f6f8fa;
+  --bg-surface: #f0f2f5;
+  --bg-hover: #e8eaed;
+  --bg-active: #dde0e4;
+
+  /* ── Text ── */
+  --text-primary: #1a1a2e;
+  --text-secondary: #555770;
+  --text-tertiary: #8e8ea0;
+
+  /* ── Accent Colors ── */
+  --accent: #2563eb;
+  --accent-green: #16a34a;
+  --accent-orange: #d97706;
+  --accent-purple: #7c3aed;
+  --accent-red: #dc2626;
+
+  /* ── Borders ── */
+  --border-subtle: #e2e4e9;
+  --border-default: #d1d5db;
+
+  /* ── Typography ── */
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-base: 0.875rem;
+  --font-size-lg: 1rem;
+  --font-size-xl: 1.25rem;
+  --line-height: 1.6;
+
+  /* ── Spacing ── */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* ── Radii ── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* ── Transitions ── */
+  --transition-fast: 120ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow: 350ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ── Shadows ── */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.10);
+
+  /* ── Layout ── */
+  --sidebar-width: 280px;
+  --input-min-height: 44px;
+  --input-max-height: 200px;
+}

@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Layout — Grid structure for sidebar + main content
+   ========================================================================== */
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.app-container.ready {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  height: 100vh;
+  background: var(--bg-elevated);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Main Content Area ── */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;
+  background: var(--bg-base);
+}
+
+/* ── Chat Viewport (scrollable message area) ── */
+.chat-viewport {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--space-lg) 0;
+  scroll-behavior: smooth;
+}
+
+.chat-messages {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Welcome Screen (empty state) ── */
+.welcome-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-2xl) var(--space-lg);
+  margin-top: 10vh;
+  animation: fade-in 400ms ease-out;
+}
+
+.welcome-logo {
+  font-size: 48px;
+  color: var(--accent-orange);
+  margin-bottom: var(--space-lg);
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.welcome-screen h2 {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.welcome-screen p {
+  color: var(--text-secondary);
+  max-width: 400px;
+  margin-bottom: var(--space-xl);
+}
+
+.suggestion-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: center;
+  max-width: 480px;
+}
+
+.chip {
+  padding: var(--space-sm) var(--space-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.chip:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--text-tertiary);
+}
+
+/* ── Message container ── */
+.message-wrapper {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--space-lg);
+  animation: message-slide-in 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Stagger messages on page load */
+.message-wrapper:nth-child(1) { animation-delay: 0ms; }
+.message-wrapper:nth-child(2) { animation-delay: 40ms; }
+.message-wrapper:nth-child(3) { animation-delay: 80ms; }
+.message-wrapper:nth-child(4) { animation-delay: 120ms; }
+.message-wrapper:nth-child(5) { animation-delay: 160ms; }
+
+.message-wrapper.user {
+  align-items: flex-end;
+}
+
+.message-wrapper.assistant {
+  align-items: flex-start;
+}
+
+/* ── Typing Indicator ── */
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: var(--space-md) 0;
+  max-width: 800px;
+  margin: 0 auto;
+  padding-left: var(--space-lg);
+  padding-right: var(--space-lg);
+}
+
+.typing-indicator.hidden {
+  display: none;
+}
+
+.typing-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+  animation: typing-dot-bounce 1.4s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }

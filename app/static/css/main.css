@@ -1,0 +1,21 @@
+/* ==========================================================================
+   Expert Knowledge Agent — Main Stylesheet
+   Imports all CSS modules in dependency order
+   ========================================================================== */
+
+/* 1. Design Tokens — CSS custom properties */
+@import './tokens.css';
+
+/* 2. Reset — normalize browser defaults */
+@import './reset.css';
+
+/* 3. Layout — grid structure */
+@import './layout.css';
+
+/* 4. Animations — all @keyframes */
+@import './animations.css';
+
+/* 5. Component Styles */
+@import './sidebar.css';
+@import './chat.css';
+@import './input.css';

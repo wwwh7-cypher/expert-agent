@@ -1,0 +1,121 @@
+/* ==========================================================================
+   Input Area — Textarea, send button, footer
+   ========================================================================== */
+
+.chat-input-area {
+  padding: var(--space-md) var(--space-lg) var(--space-md);
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-base);
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-sm);
+  max-width: 800px;
+  margin: 0 auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.input-wrapper:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.message-input {
+  flex: 1;
+  min-height: var(--input-min-height);
+  max-height: var(--input-max-height);
+  padding: var(--space-sm) var(--space-md);
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  resize: none;
+  overflow-y: auto;
+}
+
+.message-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.message-input:disabled {
+  opacity: 0.5;
+}
+
+.btn-send {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-hover);
+  border-radius: var(--radius-md);
+  color: var(--text-tertiary);
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+  align-self: flex-end;
+}
+
+.btn-send svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn-send:hover:not(:disabled) {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-send:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.btn-send.has-content {
+  color: var(--accent);
+  background: rgba(37, 99, 235, 0.10);
+}
+
+.btn-send.has-content:hover:not(:disabled) {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-send:disabled {
+  opacity: 0.3;
+}
+
+.input-footer {
+  max-width: 800px;
+  margin: var(--space-xs) auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  padding: 0 4px;
+}
+
+.char-count {
+  transition: color var(--transition-fast);
+}
+
+.char-count.warning {
+  color: var(--accent-orange);
+}
+
+.char-count.danger {
+  color: var(--accent-red);
+}
+
+.input-hint {
+  opacity: 0.7;
+}
